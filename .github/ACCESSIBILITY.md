@@ -42,16 +42,12 @@ apply:" and why.
 - [ ] [1.2.1 Audio-only and Video-only (Prerecorded)][1.2.1] (A): recorded audio has a transcript, and recorded video
       without sound has a transcript or an audio track that describes it.
       **Human verification required.**
-- [ ] [1.2.2 Captions (Prerecorded)][1.2.2] (A): recorded video with sound has accurate captions, in step with it.
-      **Human verification required.**
-- [ ] [1.2.3 Audio Description or Media Alternative (Prerecorded)][1.2.3] (A): recorded video has an audio
-      description, or a text alternative of everything that is seen and heard.
-      **Human verification required.**
-- [ ] [1.2.4 Captions (Live)][1.2.4] (AA): live video with sound has captions.
-      **Human verification required.**
-- [ ] [1.2.5 Audio Description (Prerecorded)][1.2.5] (AA): recorded video has an audio description of what matters on
-      screen and is not said in the sound.
-      **Human verification required.**
+- [X] [1.2.2 Captions (Prerecorded)][1.2.2] (A): recorded video with sound has accurate captions, in step with it. **FRCP has no recorded video, human verified 2026-12-13**  
+- [X] [1.2.3 Audio Description or Media Alternative (Prerecorded)][1.2.3] (A): recorded video has an audio
+      description, or a text alternative of everything that is seen and heard. **FRCP has no recorded video, human verified 2026-12-13**  
+- [X] [1.2.4 Captions (Live)][1.2.4] (AA): live video with sound has captions. **FRCP has no recorded video, human verified 2026-12-13**  
+- [X] [1.2.5 Audio Description (Prerecorded)][1.2.5] (AA): recorded video has an audio description of what matters on
+      screen and is not said in the sound. **FRCP has no recorded video, human verified 2026-12-13**
 - [ ] [1.3.1 Info and Relationships][1.3.1] (A): structure shown on screen, such as headings, lists, tables, labels
       and groups, is also in the markup or otherwise exposed to assistive technology.
       **Partly automated; human verification required.**
