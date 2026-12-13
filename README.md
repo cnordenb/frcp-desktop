@@ -1,5 +1,4 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/cnordenb/frcp-desktop)](#)
-[![language](https://img.shields.io/badge/language-C%2B%2B-555555)](#)
 [![language](https://img.shields.io/badge/language-C++-F34B7D)](#)
 [![license](https://img.shields.io/badge/license-MIT-007FFF)](LICENSE)
 [![testing](https://img.shields.io/badge/testing-yes-C3FF00)](documentation/TESTS.md)
