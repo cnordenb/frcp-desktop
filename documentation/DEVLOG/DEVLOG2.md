@@ -4,6 +4,7 @@
 - [2026-10-17](#2026-10-17)
 - [2026-10-18](#2026-10-18)
 - [2026-11-20](#2026-11-20)
+- [2026-12-15](#2026-12-15)
 
 Part 2 of the development log. It follows [part 1](DEVLOG1.md). The decisions made in the log are listed in
 [DECISIONS.md](../DECISIONS.md).
@@ -592,3 +593,56 @@ Part 2 of the development log. It follows [part 1](DEVLOG1.md). The decisions ma
 
 1. **1.1.1 as recorded.** Are the finding and the plan under 1.1.1 in `ACCESSIBILITY.md` right, so that 1.2.1 can be
    begun? Proposal: yes.
+
+## 2026-12-15
+
+### 11:46:10: a tooltip opens at the bottom right corner of the cursor's image
+
+#### What changed
+
+- **Why.** A tooltip opened under the cursor. `PlaceTooltip` put it 10 pixels right of and 20 pixels below the
+  cursor's point, the top left corner of the cursor's image, while the cursor images (`cursor_x1.png` and
+  `cursor_pointing_x1.png` in `images/ui/`) are 32 by 32 pixels and the pointing one fills all of that.
+- **The place.** `PlaceTooltip` in `ParchmentGeometry.cpp` now puts the tooltip's top left corner
+  `CURSOR_IMAGE_SIZE`, 32 pixels, right of and below the cursor's point. The constant is new, in
+  `ParchmentTheme.h`; `TOOLTIP_OFFSET_X` and `TOOLTIP_OFFSET_Y` are gone. At the edges of the work area the
+  tooltip moves as before: left to fit, and above the cursor's point when it does not fit below.
+- **Other scalings.** The program is DPI-unaware and its cursors are not enlarged by Windows, so in the program's
+  pixels the cursor's image is 32 at 100 % and 150 % scaling and smaller at the others. By that arithmetic 32
+  clears the image at every scaling, with a gap of up to 8 pixels.
+- **Tests.** 113, as before. Test 102 expects (132,132) where it expected (110,120).
+- **Checked.** All 113 tests passed. `check-rules.sh` passed.
+- **Documents.** `TESTS.md`: Test 102. `MAINTAINER.md`: the point on tooltips. `DECISIONS.md`.
+
+#### Not done
+
+- **Not seen on screen.** The program was not built or run; the place is checked by Test 102 only.
+- **Test 102 not seen failing.** The code was not put back to see the test fail; the old code gives (110,120).
+- **Other scalings** were reasoned, not tried.
+- **The question of 2026-11-20 19:09:18** on 1.1.1 is still open.
+
+### 12:13:17: the Share dialog's note names its link by the link's label
+
+#### What changed
+
+- **Why.** The note under the two links of the Share dialog read "The second link also carries the N civs drawn
+  this round, in order". "The second link" tells the link by its place alone, which WCAG 1.3.3 Sensory
+  Characteristics does not allow of an instruction: it means nothing to a user who cannot see which row is lower.
+- **The note.** It now reads: The "Share pool + draws" link also carries the N civs drawn this round, in order.
+  The link is named by the label shown beside it. The note for a round without draws is unchanged.
+- **One place for the label.** `ROUND_LINK_LABEL` in `CivPickerViewShare.cpp` holds "Share pool + draws"; the
+  row's label and the note both take it from there, so the two cannot come to differ.
+- **Tests.** 113, unchanged. No test was written: the note is built in the view, which the tests do not compile.
+- **Checked.** `build.bat` built `bin\FRCP_GUI.exe`. All 113 tests passed. `check-rules.sh` passed.
+- **Documents.** `DECISIONS.md`.
+- **Of the section before this one.** The program has since been built, with the tooltip's new place in it.
+
+#### Not done
+
+- **Not seen on screen.** The Share dialog was not opened; that the longer note fits its room is reasoned from
+  `MAX_SHARE_NOTE`, 128 characters, and from the note's height being measured from its text.
+- **1.3.3 not ticked** in `.github/ACCESSIBILITY.md`: it needs a human's check, and the items before it are not
+  confirmed.
+- **Found beside it, not changed.** Both buttons of the Share dialog are named "Copy", told apart by their row
+  only (2.4.6, 4.1.2). The hint of the Customise Hotkeys dialog says "Click", which assumes a mouse (2.1.1).
+- **Not read for 1.3.3.** Text inside pictures, the history texts, and the pages the program opens.

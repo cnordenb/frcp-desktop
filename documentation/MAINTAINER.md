@@ -271,7 +271,9 @@ The DLCs are read first, since editions and civs refer to them.
   150 % scaling on, the 48 px cursors are used.
 - *Dialog layouts* (`DialogMetrics.h` and the files of `view/dialogs/`) are measured from text at startup; the
   Hotkeys dialog's again whenever a key changes. An error line makes its dialog grow.
-- *Tooltips* end with their hotkey's present key; a DLC toggle after the ninth has no hotkey line.
+- *Tooltips* end with their hotkey's present key; a DLC toggle after the ninth has no hotkey line. A tooltip opens
+  at the bottom right corner of the cursor's image (`PlaceTooltip`, `CURSOR_IMAGE_SIZE` in `ParchmentTheme.h`); if
+  the cursor images change size, change that constant with them.
 
 **`parchment/graphics/`.**
 - *The web version's CSS is the specification.* `ParchmentTheme.h` holds its colours, sizes and fonts, and

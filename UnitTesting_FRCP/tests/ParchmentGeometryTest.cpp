@@ -347,8 +347,8 @@ TEST(ColourFilter, HueRotateByZeroAndSaturateByOneChangeNothing)
 TEST(Tooltip, SitsBelowRightOfTheCursor)
 {
     const PixelPoint spot = PlaceTooltip({ { 100, 100 }, { 80, 40 }, { 0, 0, 1000, 800 } });
-    EXPECT_EQ(spot.x, 110);
-    EXPECT_EQ(spot.y, 120);
+    EXPECT_EQ(spot.x, 132);
+    EXPECT_EQ(spot.y, 132);
 }
 
 TEST(Tooltip, MovesLeftAndAboveAtTheEdges)

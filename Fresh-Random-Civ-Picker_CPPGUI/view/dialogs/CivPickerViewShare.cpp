@@ -18,6 +18,7 @@ namespace
     constexpr int LINE_BOX = 17;
     const wchar_t* const SHARE_INTRO =
         L"Anyone who opens one of these links gets this civ pool. The log of past rounds isn't included.";
+    const wchar_t* const ROUND_LINK_LABEL = L"Share pool + draws";
 
     constexpr int LINK_ERROR_TOP = 106;
     constexpr int LINK_ERROR_ROOM = 25;
@@ -77,8 +78,8 @@ bool CivPickerView::BuildShareLayout(const ShareLinks& links)
     if (links.draw_count == 0)
         (void)wcscpy_s(share_note, L"Nothing has been drawn this round, so both links are the same.");
     else
-        (void)swprintf_s(share_note, L"The second link also carries the %d civ%ls drawn this round, in order.",
-                         links.draw_count, links.draw_count == 1 ? L"" : L"s");
+        (void)swprintf_s(share_note, L"The \"%ls\" link also carries the %d civ%ls drawn this round, in order.",
+                         ROUND_LINK_LABEL, links.draw_count, links.draw_count == 1 ? L"" : L"s");
     const float width = static_cast<float>(SHARE_BODY_WIDTH);
     const int right = BODY_LEFT + SHARE_BODY_WIDTH;
     const float intro_bottom = BODY_TOP + ParagraphHeight(SHARE_INTRO, width);
@@ -90,7 +91,7 @@ bool CivPickerView::BuildShareLayout(const ShareLinks& links)
     share_decorations[0] = { DecorationKind::paragraph, { BODY_LEFT, BODY_TOP, right, Rounded(intro_bottom) },
                              SHARE_INTRO };
     share_decorations[1] = { DecorationKind::text, ShareLabelArea(first_row), L"Share pool" };
-    share_decorations[2] = { DecorationKind::text, ShareLabelArea(second_row), L"Share pool + draws" };
+    share_decorations[2] = { DecorationKind::text, ShareLabelArea(second_row), ROUND_LINK_LABEL };
     share_decorations[3] = { DecorationKind::hint, { BODY_LEFT, Rounded(note_top), right, Rounded(note_bottom) },
                              share_note };
     share_parts[0] = { PartKind::readonly_field, IDC_SHARE_POOL, ShareFieldArea(first_row), nullptr };

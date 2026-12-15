@@ -165,6 +165,12 @@ an earlier one, the earlier one is named after it, with its own link.
 - **Tooltips use the web's words** where the hotkeys are the same, and DLC tooltips name civs as `data.json` does.
   [2026-10-13](DEVLOG/DEVLOG1.md#parchment-interface-as-the-web-versions)
   [2026-10-14](DEVLOG/DEVLOG1.md#editions-dlcs-and-civs-in-datajson-only)
+- **A tooltip opens at the bottom right corner of the cursor's image**, `CURSOR_IMAGE_SIZE` right of and below the
+  cursor's point, so that the cursor never covers it.
+  [2026-12-15 11:46:10](DEVLOG/DEVLOG2.md#114610-a-tooltip-opens-at-the-bottom-right-corner-of-the-cursors-image)
+- **A text that points at a control names it by its label**, never by its place, as WCAG 1.3.3 asks: the Share
+  dialog's note says "Share pool + draws", from `ROUND_LINK_LABEL`.
+  [2026-12-15 12:13:17](DEVLOG/DEVLOG2.md#121317-the-share-dialogs-note-names-its-link-by-the-links-label)
 - **The game's original images are used** where the program has them, and the converter never overwrites one.
   [2026-10-15](DEVLOG/DEVLOG1.md#dlcs-added-by-datajson-alone-and-original-images)
 - **DLC toggles that do not fit scroll.** Only an edition's first nine have a hotkey.

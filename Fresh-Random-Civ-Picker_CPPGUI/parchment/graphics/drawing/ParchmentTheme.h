@@ -70,6 +70,7 @@ enum class CursorSize { standard, large, count };
 
 constexpr int CURSOR_SIZE_COUNT = static_cast<int>(CursorSize::count);
 constexpr unsigned int LARGE_CURSOR_DPI = 144;
+constexpr int CURSOR_IMAGE_SIZE = 32;
 
 enum class FontId
 {

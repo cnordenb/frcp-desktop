@@ -1263,10 +1263,10 @@ Verify that a hue rotation of 0 and a saturation of 1 change nothing.
 `UnitTesting_FRCP/tests/ParchmentGeometryTest.cpp`, lines 347-352
 
 ### Purpose:
-Verify that a tooltip sits below and to the right of the cursor.
+Verify that a tooltip sits at the bottom right corner of the cursor's image, not under it.
 
 ### Assertion expectation:
-Cursor (100,100), tooltip 80x40 in a 1000x800 area: placed at (110,120).
+Cursor (100,100), tooltip 80x40 in a 1000x800 area: placed at (132,132).
 
 ## Test 103
 

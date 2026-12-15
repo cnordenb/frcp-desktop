@@ -9,8 +9,6 @@
 
 namespace
 {
-    constexpr int TOOLTIP_OFFSET_X = 10;
-    constexpr int TOOLTIP_OFFSET_Y = 20;
     constexpr int TOOLTIP_FLIP_GAP = 8;
     constexpr int TOOLTIP_MARGIN = 4;
 }
@@ -333,8 +331,8 @@ bool IconLabels::StartsLine(const StoredLabel& label, const wchar_t* line, int l
 PixelPoint PlaceTooltip(const TooltipRequest& request)
 {
     if (!c_assert(request.size.width >= 0 && request.size.height >= 0)) return request.cursor;
-    int x = request.cursor.x + TOOLTIP_OFFSET_X;
-    int y = request.cursor.y + TOOLTIP_OFFSET_Y;
+    int x = request.cursor.x + CURSOR_IMAGE_SIZE;
+    int y = request.cursor.y + CURSOR_IMAGE_SIZE;
     if (x + request.size.width > request.bounds.right - TOOLTIP_MARGIN)
     {
         const int leftmost = request.bounds.left + TOOLTIP_MARGIN;
